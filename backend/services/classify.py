@@ -16,4 +16,4 @@ def classify_url(url):
     for site, label in PLATFORMS.items():
         if domain == site or domain.endswith("." + site):
             return label
-        return "web"
+    return "web"
