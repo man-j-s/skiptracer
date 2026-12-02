@@ -35,7 +35,7 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
     for item in results:
         result_type = classify_url(item["link"])
         score = score_result(item, request.name, request.city, request.employer, result_type)
-        new_result = Result(search_id=new_search.id, type=classify_url(item["link"]), url=item["link"], title=item.get("title"), snippet=item.get("snippet"), is_inferred=False, confidence=score)
+        new_result = Result(search_id=new_search.id, type=result_type, url=item["link"], title=item.get("title"), snippet=item.get("snippet"), is_inferred=False, confidence=score)
         db.add(new_result)
     db.commit()
     return{"search_id" : new_search.id, "name" : request.name,  "city":request.city, "user": user_verify.email, "results": results }
