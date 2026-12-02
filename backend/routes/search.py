@@ -12,6 +12,7 @@ from backend.database import SessionLocal
 from backend.services.serper import serper_search
 from backend.models.result import Result
 from backend.services.classify import classify_url
+from backend.services.scoring import score_result
 
 router = APIRouter()
 
@@ -32,7 +33,9 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
     query = f"{request.name} {request.city}"
     results = serper_search(query)
     for item in results:
-        new_result = Result(search_id=new_search.id, type=classify_url(item["link"]), url=item["link"], title=item.get("title"), snippet=item.get("snippet"), is_inferred=False)
+        result_type = classify_url(item["link"])
+        score = score_result(item, request.name, request.city, request.employer, result_type)
+        new_result = Result(search_id=new_search.id, type=classify_url(item["link"]), url=item["link"], title=item.get("title"), snippet=item.get("snippet"), is_inferred=False, confidence=score)
         db.add(new_result)
     db.commit()
     return{"search_id" : new_search.id, "name" : request.name,  "city":request.city, "user": user_verify.email, "results": results }
