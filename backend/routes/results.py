@@ -13,5 +13,5 @@ def get_results(search_id: int, user_verify: User = Depends(get_current_user)):
     search = db.query(Search).filter(Search.id == search_id, Search.user_id == user_verify.id).first()
     if not search:
         raise HTTPException(status_code=404, detail="Search not found")
-    results = db.query(Result).filter(Result.search_id == search_id).all()
+    results = db.query(Result).filter(Result.search_id == search_id).order_by(Result.confidence.desc().nullslast()).all()
     return results
