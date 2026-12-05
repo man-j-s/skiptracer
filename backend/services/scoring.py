@@ -9,7 +9,7 @@ def score_result(item, name, city, employer, result_type):
     if result_type in SOCIAL_MEDIA :
         score += 0.2
     elif result_type == "directory":
-        score += 0.4
+        score += 0
 
     if name.lower() in text:
         score += 0.3
