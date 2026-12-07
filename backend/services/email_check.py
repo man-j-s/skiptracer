@@ -6,3 +6,7 @@ def has_mx_record(domain):
         return len(answers) > 0
     except Exception:
         return False
+
+def check_email_mx(email):
+    if "@" not in email:
+        return False
