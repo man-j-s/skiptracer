@@ -10,3 +10,7 @@ def has_mx_record(domain):
 def check_email_mx(email):
     if "@" not in email:
         return False
+    domain = email.split("@")[1]
+    return has_mx_record(domain)
+
+
