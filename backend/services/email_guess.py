@@ -1,5 +1,6 @@
 def email_guess(first_name, last_name, domain):
     guess = f"{first_name}.{last_name}@{domain}".lower() #fString
+    guess = {"email":f"{first_name}.{last_name}@{domain}".lower()}
     first_name_only = f"{first_name}@{domain}".lower()
     second_name_only = f"{first_name[0]}{last_name}@{domain}".lower()
     return [guess,first_name_only,second_name_only]
