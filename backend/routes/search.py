@@ -15,6 +15,7 @@ from backend.services.classify import classify_url
 from backend.services.scoring import score_result
 from backend.services.email_guess import email_guess
 from backend.services.email_check import check_email_mx
+from backend.models.email import Email
 
 router = APIRouter()
 
