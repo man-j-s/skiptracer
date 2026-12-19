@@ -13,6 +13,8 @@ from backend.services.serper import serper_search
 from backend.models.result import Result
 from backend.services.classify import classify_url
 from backend.services.scoring import score_result
+from backend.services.email_guess import email_guess
+from backend.services.email_check import check_email_mx
 
 router = APIRouter()
 
