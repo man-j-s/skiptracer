@@ -6,12 +6,11 @@ name_split = test_name.split()
 name_split1 = test_name1.split()
 name_split2 = test_name2.split()
 
-first = 
-
+first = name_split[0]
 if len(name_split) == 1:
-    last = 
+    last = ""
 else:
-    last =
+    last = name_split[-1]
 
 print(first, last)
 
