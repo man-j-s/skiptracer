@@ -33,8 +33,20 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
     new_search = Search(user_id = user_verify.id, name = request.name, email = request.email, city = request.city, province = request.province, phone = request.phone, employer = request.employer)
     db.add(new_search) #creating Search row in db. 
     db.commit() #adding to the db.
+    name_split = request.name.split()
+    first = name_split[0]
+    if len(name_split) == 1:
+        last = ""
+    else:
+        last = name_split[-1]
+    print(first, last)
+    if request.employer_domain:
+        email_guess(first, last, request.employer_domain)
     query = f"{request.name} {request.city}"
     results = serper_search(query)
+    guesses = []
+    for guess in guesses:
+        
     for item in results:
         result_type = classify_url(item["link"])
         score = score_result(item, request.name, request.city, request.employer, result_type)
