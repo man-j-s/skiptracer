@@ -39,7 +39,7 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
         last = ""
     else:
         last = name_split[-1]
-    print(first, last)
+    # print(first, last)
     if request.employer_domain:
         guesses = email_guess(first, last, request.employer_domain)
         for guess in guesses:
