@@ -41,11 +41,11 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
         last = name_split[-1]
     print(first, last)
     if request.employer_domain:
-        email_guess(first, last, request.employer_domain)
         guesses = email_guess(first, last, request.employer_domain)
         for guess in guesses:
             mx = check_email_mx(guess["email"])
-            new_email = Email(
+            # Build database row from this
+            new_email = Email( 
                 search_id = new_search.id,
                 email = guess["email"],
                 is_inferred = True,
