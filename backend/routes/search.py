@@ -42,10 +42,22 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
     print(first, last)
     if request.employer_domain:
         email_guess(first, last, request.employer_domain)
+        guesses = email_guess(first, last, request.employer_domain)
+        for guess in guesses:
+            mx = check_email_mx(guess["email"])
+            new_email = Email(
+                search_id = new_search.id,
+                email = guess["email"],
+                is_inferred = True,
+                mx_check = mx,
+                found_publicly = False,
+                confidence = guess["confidence"],
+                note = guess["note"],  
+            )
+            db.add(new_email)
+            
     query = f"{request.name} {request.city}"
     results = serper_search(query)
-    guesses = []
-    for guess in guesses:
         
     for item in results:
         result_type = classify_url(item["link"])
