@@ -26,6 +26,7 @@ class SearchDebtor(BaseModel):
     phone : Optional[str] = None
     employer : Optional[str] = None
     email : Optional[str] = None
+    employer_domain : Optional[str] = None
 
 @router.post("/search")
 def search(request : SearchDebtor, user_verify : User = Depends(get_current_user)):
