@@ -12,4 +12,5 @@ class Email(Base):
     smtp_check = Column(Boolean)
     found_publicly = Column(Boolean)
     confidence = Column(Float)
+    note = Column(String)
     found_at = Column(DateTime, default = datetime.utcnow)
