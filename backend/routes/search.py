@@ -87,8 +87,8 @@ def get_search(id: int, user_verify: User = Depends(get_current_user)):
 
 #SessionLocal() this is to start a db session. 
 
-@router.get("/results/{search_id}")
-def get_results(search_id: int, user_verify: User = Depends(get_current_user)):
+@router.get("/results/{search_id}/emails")
+def get_emails(search_id: int, user_verify: User = Depends(get_current_user)):
     db = SessionLocal()
     search = db.query(Search).filter(Search.id == search_id, Search.user_id == user_verify.id).first()
     if not search:
