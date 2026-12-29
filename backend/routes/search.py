@@ -16,6 +16,8 @@ from backend.services.scoring import score_result
 from backend.services.email_guess import email_guess
 from backend.services.email_check import check_email_mx
 from backend.models.email import Email
+from datetime import datetime, timedelta
+from backend.config import DAILY_SEARCH_LIMIT
 
 router = APIRouter()
 
@@ -66,7 +68,11 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
         new_result = Result(search_id=new_search.id, type=result_type, url=item["link"], title=item.get("title"), snippet=item.get("snippet"), is_inferred=False, confidence=score)
         db.add(new_result)
     db.commit()
-    return{"search_id" : new_search.id, "name" : request.name,  "city":request.city, "user": user_verify.email, "results": results }
+    return{"search_id" : new_search.id, "name" : request.name,  "city":request.city, "user": user_verify.email, "results": results
+
+    Search.user_id == user_verify.id
+    Search.searched_at >= 10.count()
+}
 
 @router.get("/search/history")
 def search_history(user_verify: User = Depends(get_current_user)):
