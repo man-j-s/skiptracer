@@ -33,6 +33,10 @@ class SearchDebtor(BaseModel):
 @router.post("/search")
 def search(request : SearchDebtor, user_verify : User = Depends(get_current_user)):
     db = SessionLocal()
+
+    limit_since = datetime.utcnow() - timedelta(hours=24)
+    daily_search = db.query(Search).filter(Search.user_id == user_verify.id, Search.searched_at >= limit_since).count()
+
     new_search = Search(user_id = user_verify.id, name = request.name, email = request.email, city = request.city, province = request.province, phone = request.phone, employer = request.employer)
     db.add(new_search) #creating Search row in db. 
     db.commit() #adding to the db.
@@ -68,10 +72,8 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
         new_result = Result(search_id=new_search.id, type=result_type, url=item["link"], title=item.get("title"), snippet=item.get("snippet"), is_inferred=False, confidence=score)
         db.add(new_result)
     db.commit()
-    return{"search_id" : new_search.id, "name" : request.name,  "city":request.city, "user": user_verify.email, "results": results
 
-    Search.user_id == user_verify.id
-    Search.searched_at >= 10.count()
+    return{"search_id" : new_search.id, "name" : request.name,  "city":request.city, "user": user_verify.email, "results": results
 }
 
 @router.get("/search/history")
