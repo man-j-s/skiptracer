@@ -37,8 +37,8 @@ def search(request : SearchDebtor, user_verify : User = Depends(get_current_user
 
     limit_since = datetime.utcnow() - timedelta(hours=24)
     daily_search = db.query(Search).filter(Search.user_id == user_verify.id, Search.searched_at >= limit_since).count()
-    if daily_search == DAILY_SEARCH_LIMIT:
-        raise HTTPException(status_code=429, detail="")
+    if daily_search >= DAILY_SEARCH_LIMIT:
+        raise HTTPException(status_code=429, detail="You have reached your daily search limit")
 
     new_search = Search(user_id = user_verify.id, name = request.name, email = request.email, city = request.city, province = request.province, phone = request.phone, employer = request.employer)
     db.add(new_search) #creating Search row in db. 
