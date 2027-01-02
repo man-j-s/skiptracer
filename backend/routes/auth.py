@@ -44,7 +44,7 @@ def login(request: LoginRequest):
     if not pwd_context.verify(request.password, user.password):
         raise HTTPException(status_code = 401, detail = "Incorrect password")
     expires_at = datetime.utcnow() + timedelta(hours=24)
-    token_data = {"sub": user.email}
+    token_data = {"sub": user.email, "exp" : expires_at}
     token = jwt.encode(token_data, SECRET_KEY, algorithm = "HS256")
     return{"access_token": token, "token_type": "bearer"}
 
