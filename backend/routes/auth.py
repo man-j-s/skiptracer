@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from jose import jwt
 from backend.config import SECRET_KEY
 from fastapi.security import OAuth2PasswordBearer
+from datetime import datetime, timedelta
 
 router = APIRouter()
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__truncate_error=False)
@@ -42,6 +43,7 @@ def login(request: LoginRequest):
         raise HTTPException(status_code = 404, detail = "User not found")
     if not pwd_context.verify(request.password, user.password):
         raise HTTPException(status_code = 401, detail = "Incorrect password")
+    expires_at = datetime.utcnow() + timedelta(hours=24)
     token_data = {"sub": user.email}
     token = jwt.encode(token_data, SECRET_KEY, algorithm = "HS256")
     return{"access_token": token, "token_type": "bearer"}
